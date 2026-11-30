@@ -1,0 +1,7 @@
+{%- assign p = site.data.profile -%}
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© {{ site.time | date: "%Y" }} {{ p.name }}. Built with Jekyll &amp; hosted on GitHub Pages.</p>
+    {% include social.html %}
+  </div>
+</footer>

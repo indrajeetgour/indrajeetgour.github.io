@@ -1,0 +1,31 @@
+---
+layout: default
+title: Writing
+permalink: /blog/
+description: Practical notes on data engineering, PostgreSQL, Linux, automation and developer productivity.
+---
+{%- assign cats = "" | split: "" -%}
+{%- for post in site.posts -%}{%- for c in post.categories -%}{%- assign lc = c | downcase -%}{%- unless cats contains lc -%}{%- assign cats = cats | push: lc -%}{%- endunless -%}{%- endfor -%}{%- endfor -%}
+{%- assign cats = cats | sort -%}
+<section class="wrap page">
+  <header class="page-head">
+    <p class="eyebrow">Writing</p>
+    <h1>Notes from <em>the terminal.</em></h1>
+    <p class="lede">Short, practical write-ups from day-to-day data engineering: databases, Linux, automation and the small tricks that save hours. {{ site.posts | size }} posts so far.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter posts by topic">
+    <button type="button" class="chip-btn" aria-pressed="true" data-filter="all">All</button>
+    {% for c in cats %}<button type="button" class="chip-btn" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button>{% endfor %}
+  </div>
+
+  {% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in by_year %}
+  <section class="year-group">
+    <h2 class="year">{{ year.name }}</h2>
+    <ul class="post-list">
+      {% for post in year.items %}{% include post-item.html post=post %}{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</section>

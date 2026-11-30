@@ -1,0 +1,20 @@
+{%- assign p = site.data.profile -%}
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ p.name }}, home">
+      <span class="brand-mark">{{ p.initials }}</span>
+      <span class="brand-name">{{ p.name }}</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="{{ '/#about' | relative_url }}">About</a>
+      <a href="{{ '/#experience' | relative_url }}">Experience</a>
+      <a href="{{ '/#skills' | relative_url }}">Skills</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
+      <a class="nav-cta" href="{{ '/resume/' | relative_url }}"{% if page.url == '/resume/' %} aria-current="page"{% endif %}>Résumé</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        {% include icon.html name="sun" %}{% include icon.html name="moon" %}
+      </button>
+    </nav>
+  </div>
+</header>

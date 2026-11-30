@@ -1,27 +1,20 @@
 ---
-layout: post
-title:  "Set default editor for MobaXterm"
-author: Indrajeet Gour
-categories: [ mobaxterm, how-to ]
-tags: [mobaxterm, editor]
-image: https://www.raspberrypi-spy.co.uk/wp-content/uploads/2018/11/mobaxterm_pi_featured.jpg
-description: "How to override default text editor for MobaXterm Open source"
+title: "Set the Default Text Editor in MobaXterm"
+description: "Replace MobaXterm's built-in editor (MobaTextEditor) with your favourite one, such as Sublime Text or VS Code."
+categories: [productivity, how-to]
 ---
 
+Straight to the point: here is how to change MobaXterm's default editor to whichever editor you prefer.
 
-Come straight to the point, how to alter the default editor from MobaXterm to which ever you want.
+## Steps
 
-## How to make changes
-Do follow the following steps:
-- Go to the "Setting --> Configuration"
-- You will have this popup 
+1. Open **Settings → Configuration**.
+2. In the dialog that opens, click the highlighted option to choose an external editor:
 
-![How to alter default editor]({{ site.baseurl }}/assets/images/mobaxterm.png)
+   ![MobaXterm configuration dialog with the default editor option highlighted]({{ site.baseurl }}/assets/images/mobaxterm.png)
 
-Click on to the highlighted seletion mentioned.
+3. A file picker opens. Browse to the installation directory of your editor and select its executable.
 
-You will have another popup coming up(`this will let you select your choice of editor`), just round to the installation directory of that software.
+I prefer Sublime Text, so I picked `sublime_text.exe` from its installation folder. From now on, double-clicking a remote file in the SFTP side panel opens it in Sublime, and saving pushes the change back to the server.
 
-I love to work with sublime text, so I selected its exe from the installation directory.
-
-Let me know if you had any issue doing this. CHEERS!! 
+Let me know if you run into any issues. Cheers!

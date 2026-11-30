@@ -1,26 +1,20 @@
 ---
-layout: post
-title: "Hide IntelliJ Notification Window"
-author: igour
-categories: [How-to, productivity]
-image: https://blog.jetbrains.com/wp-content/uploads/2016/07/idea-idea_2016_2_events.png
-featured: true
+title: "Hide IntelliJ Notification Pop-ups with One Shortcut"
+description: "Map 'Mark all notifications as read' to a keyboard shortcut in IntelliJ IDEA / PyCharm and clear pop-ups instantly."
+categories: [productivity, how-to]
 ---
-I am the one who worked a lot with JetBrains IDEs like Intellij and PyCharm. Many time when I wanted to play with git and terminal always lot of popups comes which hide my visibility with rest.
 
-## Following is the steps to solve this - 
-- Will going to set the new keymap for this purpose 
+I spend most of my day in JetBrains IDEs like IntelliJ IDEA and PyCharm. When working with Git and the terminal, notification balloons keep popping up and covering the code I'm trying to read.
 
-You can find "Mark all notifications as read" on others tab on keymap, like this
+## The fix: a custom keymap
 
-![clear notifications](../assets/images/shortcut-clear-notification-inetllij.png)
+1. Open **Settings → Keymap**.
+2. Search for **"Mark all notifications as read"** (under *Other*):
 
-Add keyboard shortcut -> `Alt + c`
+   ![IntelliJ keymap with "Mark all notifications as read" selected]({{ site.baseurl }}/assets/images/shortcut-clear-notification-inetllij.png)
 
-So on each time if any popup comes just used the same shortcut, will clear/hide sooner you use it.
+3. Right-click → **Add Keyboard Shortcut** and press `Alt + C`.
 
-Hope this will make you more productive in long ways, I am planning to share small ticks like this in future as well.
+Now whenever a pop-up appears, hit `Alt + C` and it's gone.
 
-#### Note - never forget to open the firewall between your posgres server host and your client server on the mentioned postgres input.
-
-
+Small tricks like this add up to real productivity over time. I'll keep sharing more of them here.

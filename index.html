@@ -1,61 +1,218 @@
 ---
 layout: default
-title: Home
+body_class: home
+redirect_from:
+  - /about
+  - /about/
 ---
+{%- assign p = site.data.profile -%}
+{%- assign c = p.contact -%}
+{%- assign company_known = true -%}
+{%- if p.company contains '[TODO' -%}{%- assign company_known = false -%}{%- endif -%}
 
-{% if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ p.name | jsonify }},
+  "jobTitle": {{ p.role | jsonify }},
+  {% if company_known %}"worksFor": { "@type": "Organization", "name": {{ p.company | jsonify }} },{% endif %}
+  "url": {{ site.url | jsonify }},
+  "email": {{ c.email | prepend: "mailto:" | jsonify }},
+  "knowsAbout": [{% for g in p.skills %}{% for s in g.items %}{{ s | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "sameAs": [{{ c.github | jsonify }}{% unless c.linkedin contains '[TODO' %}, {{ c.linkedin | jsonify }}{% endunless %}, {{ c.twitter | jsonify }}]
+}
+</script>
 
-<!-- Featured
-================================================== -->
-<section class="featured-posts">
-    <div class="section-title">
-        <h2><span>Featured</span></h2>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="status"><span class="dot" aria-hidden="true"></span>{{ p.role }}{% if company_known %} at <strong>{{ p.company }}</strong>{% else %} · <strong>{{ p.company }}</strong>{% endif %}</p>
+      <h1 class="hero-title">{{ p.headline }}</h1>
+      <p class="hero-sub">{{ p.summary }}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{ c.linkedin }}" target="_blank" rel="me noopener">{% include icon.html name="linkedin" %} Connect on LinkedIn</a>
+        <a class="btn btn-ghost" href="{% if p.resume_pdf != '' %}{{ p.resume_pdf | relative_url }}{% else %}{{ '/resume/' | relative_url }}{% endif %}">{% include icon.html name="download" %} Résumé</a>
+        <a class="btn btn-text" href="mailto:{{ c.email }}">{% include icon.html name="mail" %} {{ c.email }}</a>
+      </div>
+      <p class="hero-meta">{% include icon.html name="pin" %} {{ p.location }} <span aria-hidden="true">·</span> {{ p.open_to }}</p>
     </div>
-    <div class="row">
 
-    {% for post in site.posts %}
+    <figure class="pipeline" aria-label="Illustration: a data pipeline from sources through ingestion and transformation to analytics">
+      <div class="pipeline-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <code>dag: events_to_insights</code>
+        <span class="pill ok">healthy</span>
+      </div>
+      <svg viewBox="0 0 420 260" role="img" aria-hidden="true">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arrow-head"/></marker>
+        </defs>
+        <g class="edges" marker-end="url(#arr)">
+          <path id="e1" d="M92 52 C 130 52, 130 130, 160 130"/>
+          <path id="e2" d="M92 130 L 160 130"/>
+          <path id="e3" d="M92 208 C 130 208, 130 130, 160 130"/>
+          <path id="e4" d="M248 130 L 296 130"/>
+          <path id="e5" d="M384 120 C 400 110, 400 70, 384 62" class="faint"/>
+        </g>
+        <g class="flow">
+          <circle r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+          <circle r="3.2"><animateMotion dur="2.2s" begin=".6s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+          <circle r="3.2"><animateMotion dur="3.1s" begin="1.1s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+          <circle r="3.2"><animateMotion dur="1.6s" begin=".3s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+          <circle r="3.2"><animateMotion dur="1.6s" begin="1.1s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+        </g>
+        <g class="nodes">
+          <g transform="translate(8 34)"><rect width="84" height="36" rx="8"/><text x="42" y="23">postgres</text></g>
+          <g transform="translate(8 112)"><rect width="84" height="36" rx="8"/><text x="42" y="23">events</text></g>
+          <g transform="translate(8 190)"><rect width="84" height="36" rx="8"/><text x="42" y="23">apis</text></g>
+          <g transform="translate(160 104)" class="core"><rect width="88" height="52" rx="10"/><text x="44" y="24">ingest</text><text x="44" y="39" class="sub">validate</text></g>
+          <g transform="translate(296 104)" class="core"><rect width="88" height="52" rx="10"/><text x="44" y="24">lakehouse</text><text x="44" y="39" class="sub">serve</text></g>
+          <g transform="translate(300 30)" class="out"><rect width="80" height="32" rx="16"/><text x="40" y="21">BI · ML</text></g>
+          <g transform="translate(300 198)" class="out"><rect width="80" height="32" rx="16"/><text x="40" y="21">quality ✓</text></g>
+        </g>
+        <path d="M340 156 L 340 196" class="edge-v" marker-end="url(#arr)"/>
+      </svg>
+      <figcaption class="pipeline-foot">
+        <span><b>freshness</b> 4m</span><span><b>tests</b> 128/128</span><span><b>sla</b> 99.9%</span>
+      </figcaption>
+    </figure>
+  </div>
 
-        {% if post.featured == true %}
-
-            {% include featuredbox.html %}
-
-        {% endif %}
-
-    {% endfor %}
-
-    </div>
+  {% if p.highlights %}
+  <div class="wrap">
+    <dl class="stats">
+      {% for h in p.highlights %}
+      <div class="stat"><dt>{{ h.label }}</dt><dd>{{ h.value }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+  {% endif %}
 </section>
 
+<!-- ============ ABOUT + FOCUS ============ -->
+<section id="about" class="section">
+  <div class="wrap two-col">
+    <header class="section-head">
+      <p class="eyebrow">01 · About</p>
+      <h2>Data you can trust, <em>delivered on time.</em></h2>
+    </header>
+    <div class="about-body prose">{{ p.about | markdownify }}</div>
+  </div>
+  <div class="wrap">
+    <ul class="focus-grid">
+      {% for f in p.focus %}
+      <li class="focus-card">
+        <span class="focus-icon">{% include icon.html name=f.icon %}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="section section-alt">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">02 · Experience</p>
+      <h2>Where I've been <em>shipping.</em></h2>
+    </header>
+    <ol class="timeline">
+      {% for job in p.experience %}
+      <li class="job{% if job.current %} is-current{% endif %}">
+        <div class="job-when">
+          <span>{{ job.start }} – {{ job.end }}</span>
+          {% if job.location %}<small>{{ job.location }}</small>{% endif %}
+        </div>
+        <div class="job-body">
+          <h3>{{ job.role }} <span class="at">·</span> {% if job.url != "" and job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}{% if job.current %} <span class="pill ok">Current</span>{% endif %}</h3>
+          {% if job.summary %}<p class="job-summary">{{ job.summary }}</p>{% endif %}
+          <ul class="job-bullets">{% for b in job.bullets %}<li>{{ b | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul>
+          {% if job.stack %}<p class="tags">{% for t in job.stack %}<span class="tag">{{ t }}</span>{% endfor %}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+{% if p.projects %}
+<section id="work" class="section">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">03 · Selected work</p>
+      <h2>Problems I've <em>solved.</em></h2>
+    </header>
+    <ul class="project-grid">
+      {% for pr in p.projects %}
+      <li class="project">
+        <p class="project-tag">{{ pr.tag }}</p>
+        <h3>{% if pr.link and pr.link != "" %}<a href="{{ pr.link }}" target="_blank" rel="noopener">{{ pr.title }}</a>{% else %}{{ pr.title }}{% endif %}</h3>
+        <p>{{ pr.text }}</p>
+        <p class="tags">{% for t in pr.stack %}<span class="tag">{{ t }}</span>{% endfor %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
 {% endif %}
 
-<!-- Posts Index
-================================================== -->
-<section class="recent-posts">
-
-    <div class="section-title">
-
-        <h2><span>All Stories</span></h2>
-
-    </div>
-
-    <div class="row listrecent">
-
-        {% for post in paginator.posts %}
-
-        {% include postbox.html %}
-
-        {% endfor %}
-
-    </div>
-
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="section section-alt">
+  <div class="wrap two-col">
+    <header class="section-head">
+      <p class="eyebrow">04 · Toolbox</p>
+      <h2>The stack I <em>reach for.</em></h2>
+      {% if p.certifications or p.education %}
+      <div class="creds">
+        {% for e in p.education %}<p><b>{{ e.degree }}</b><br>{{ e.school }} · {{ e.year }}</p>{% endfor %}
+        {% for cert in p.certifications %}<p><b>{% if cert.url != "" and cert.url %}<a href="{{ cert.url }}" target="_blank" rel="noopener">{{ cert.name }}</a>{% else %}{{ cert.name }}{% endif %}</b><br>{{ cert.issuer }} · {{ cert.year }}</p>{% endfor %}
+      </div>
+      {% endif %}
+    </header>
+    <dl class="skills">
+      {% for g in p.skills %}
+      <div class="skill-row">
+        <dt>{{ g.group }}</dt>
+        <dd>{% for s in g.items %}<span class="tag">{{ s }}</span>{% endfor %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
 </section>
 
-<!-- Pagination
-================================================== -->
-<div class="bottompagination">
-<div class="pointerup"><i class="fa fa-caret-up"></i></div>
-<span class="navigation" role="navigation">
-    {% include pagination.html %}
-</span>
-</div>
+<!-- ============ WRITING ============ -->
+<section id="writing" class="section">
+  <div class="wrap">
+    <header class="section-head row">
+      <div>
+        <p class="eyebrow">05 · Writing</p>
+        <h2>Notes from <em>the terminal.</em></h2>
+      </div>
+      <a class="link-arrow" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
+    </header>
+    <ul class="post-list">
+      {% for post in site.posts limit:5 %}{% include post-item.html post=post %}{% endfor %}
+    </ul>
+  </div>
+</section>
 
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section contact">
+  <div class="wrap contact-card">
+    <div>
+      <p class="eyebrow">06 · Contact</p>
+      <h2>Building something <em>data-heavy?</em></h2>
+      <p>I'm always happy to talk about data platforms, pipeline reliability, or an interesting role. The fastest way to reach me is LinkedIn or email.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="{{ c.linkedin }}" target="_blank" rel="me noopener">{% include icon.html name="linkedin" %} LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:{{ c.email }}">{% include icon.html name="mail" %} Email me</a>
+      {% include social.html %}
+    </div>
+  </div>
+</section>

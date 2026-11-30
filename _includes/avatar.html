@@ -1,0 +1,6 @@
+{%- assign p = site.data.profile -%}
+{%- if p.photo and p.photo != "" -%}
+<img class="avatar" src="{{ p.photo | relative_url }}" alt="{{ p.name }}" width="{{ include.size }}" height="{{ include.size }}" style="--s:{{ include.size }}px">
+{%- else -%}
+<span class="avatar avatar-initials" style="--s:{{ include.size }}px" aria-hidden="true">{{ p.initials }}</span>
+{%- endif -%}
