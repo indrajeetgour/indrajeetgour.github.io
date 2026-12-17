@@ -330,7 +330,7 @@ p { margin: 0 0 1em; }
 }
 .contact-card > div:first-child { max-width: 36em; }
 .contact-card h2 { font-size: clamp(30px, 3.8vw, 44px); letter-spacing: -0.03em; }
-.contact-card p { color: var(--ink-2); font-size: 18px; }
+.contact-card p:not(.eyebrow) { color: var(--ink-2); font-size: 18px; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }
 .contact-actions .social { width: 100%; justify-content: flex-end; margin-top: 8px; }
 

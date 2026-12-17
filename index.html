@@ -7,7 +7,6 @@ redirect_from:
 ---
 {%- assign p = site.data.profile -%}
 {%- assign c = p.contact -%}
-{%- assign classic = false -%}{%- if site.theme_style == 'classic' -%}{%- assign classic = true -%}{%- endif -%}
 {%- assign company_known = true -%}
 {%- if p.company contains '[TODO' -%}{%- assign company_known = false -%}{%- endif -%}
 
@@ -29,7 +28,7 @@ redirect_from:
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="status">{% if classic %}<span class="status-label">Currently</span>{% else %}<span class="dot" aria-hidden="true"></span>{% endif %} {{ p.role }}{% if company_known %} at <strong>{{ p.company }}</strong>{% else %}, <strong>{{ p.company }}</strong>{% endif %}</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span> {{ p.role }}{% if company_known %} at <strong>{{ p.company }}</strong>{% else %}, <strong>{{ p.company }}</strong>{% endif %}</p>
       <h1 class="hero-title">{{ p.headline }}</h1>
       <p class="hero-sub">{{ p.summary }}</p>
       <div class="cta-row">
@@ -40,7 +39,7 @@ redirect_from:
       <p class="hero-meta">{% include icon.html name="pin" %} {{ p.location }} <span aria-hidden="true">·</span> {{ p.open_to }}</p>
     </div>
 
-    {% if classic %}{% include hero-plate.html %}{% else %}{% include hero-pipeline.html %}{% endif %}
+    {% include hero-pipeline.html %}
   </div>
 
   {% if p.highlights %}
@@ -58,7 +57,7 @@ redirect_from:
 <section id="about" class="section">
   <div class="wrap two-col">
     <header class="section-head">
-      <p class="eyebrow">{% if classic %}I. About{% else %}01 · About{% endif %}</p>
+      <p class="eyebrow">01 · About</p>
       <h2>Data you can trust, <em>delivered on time.</em></h2>
     </header>
     <div class="about-body prose">{{ p.about | markdownify }}</div>
@@ -67,7 +66,7 @@ redirect_from:
     <ul class="focus-grid">
       {% for f in p.focus %}
       <li class="focus-card">
-                {% unless classic %}<span class="focus-icon">{% include icon.html name=f.icon %}</span>{% endunless %}
+                <span class="focus-icon">{% include icon.html name=f.icon %}</span>
         <h3>{{ f.title }}</h3>
         <p>{{ f.text }}</p>
       </li>
@@ -80,7 +79,7 @@ redirect_from:
 <section id="experience" class="section section-alt">
   <div class="wrap">
     <header class="section-head">
-      <p class="eyebrow">{% if classic %}II. Experience{% else %}02 · Experience{% endif %}</p>
+      <p class="eyebrow">02 · Experience</p>
       <h2>Where I've been <em>shipping.</em></h2>
     </header>
     <ol class="timeline">
@@ -107,7 +106,7 @@ redirect_from:
 <section id="work" class="section">
   <div class="wrap">
     <header class="section-head">
-      <p class="eyebrow">{% if classic %}III. Selected Work{% else %}03 · Selected work{% endif %}</p>
+      <p class="eyebrow">03 · Selected work</p>
       <h2>Problems I've <em>solved.</em></h2>
     </header>
     <ul class="project-grid">
@@ -128,7 +127,7 @@ redirect_from:
 <section id="skills" class="section section-alt">
   <div class="wrap two-col">
     <header class="section-head">
-      <p class="eyebrow">{% if classic %}IV. Toolbox{% else %}04 · Toolbox{% endif %}</p>
+      <p class="eyebrow">04 · Toolbox</p>
       <h2>The stack I <em>reach for.</em></h2>
       {% if p.certifications or p.education %}
       <div class="creds">
@@ -153,8 +152,8 @@ redirect_from:
   <div class="wrap">
     <header class="section-head row">
       <div>
-        <p class="eyebrow">{% if classic %}V. Writing{% else %}05 · Writing{% endif %}</p>
-        <h2>{% if classic %}Essays &amp; <em>field notes.</em>{% else %}Notes from <em>the terminal.</em>{% endif %}</h2>
+        <p class="eyebrow">05 · Writing</p>
+        <h2>Notes from <em>the terminal.</em></h2>
       </div>
       <a class="link-arrow" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
     </header>
@@ -168,7 +167,7 @@ redirect_from:
 <section id="contact" class="section contact">
   <div class="wrap contact-card">
     <div>
-      <p class="eyebrow">{% if classic %}VI. Correspondence{% else %}06 · Contact{% endif %}</p>
+      <p class="eyebrow">06 · Contact</p>
       <h2>Building something <em>data-heavy?</em></h2>
       <p>I'm always happy to talk about data platforms, pipeline reliability, or an interesting role. The fastest way to reach me is LinkedIn or email.</p>
     </div>

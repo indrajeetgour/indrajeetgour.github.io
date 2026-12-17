@@ -12,9 +12,6 @@ baseurl: ""
 lang: en
 theme: null   # hand-built layouts; no theme gem
 
-# Look of the site: "modern" (sans-serif, teal, pipeline diagram)
-#                or "classic" (serif editorial, ivory and oxblood, portrait plate)
-theme_style: modern
 timezone: Asia/Kolkata
 
 author: igour   # details in _data/authors.yml
