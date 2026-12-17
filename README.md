@@ -1,15 +1,48 @@
-# Mediumish - Jekyll Theme
-### Copyright
+# indrajeetgour.github.io
 
-Copyright (C) 2019 igour
+Personal portfolio and engineering blog of **Indrajeet Gour**, live at <https://indrajeetgour.github.io>.
 
-**Mediumish for Jekyll** is updated by [igour](https://www.wowthemes.net) and it is _free_ under MIT license.
+Hand-built on Jekyll for GitHub Pages: no theme gem, no JS framework, light/dark themes and a print-ready résumé.
 
-### Contribute
+## Updating content
 
-1. [Fork the repo](https://github.com/indrajeetgour/indrajeetgour.github.io.git).
-2. Clone a copy of your fork on your local
-3. Create a branch off of master and give it a meaningful name (e.g. my-new-mediumish-feature).
-4. Make necessary changes, commit, push and open a pull request on GitHub.
+| What | Where |
+|---|---|
+| Role, company, summary, experience, skills, projects, education, links | `_data/profile.yml` |
+| Blog posts | `_posts/YYYY-MM-DD-slug.md` |
+| Site title / SEO description / analytics | `_config.yml` |
+| Styles | `assets/css/main.css` |
+| Social preview image | `assets/images/og-card.png` |
 
-Thank you!
+Search `_data/profile.yml` for `[TODO` to find every placeholder that still needs real details.
+
+### New post template
+
+```markdown
+---
+title: "Your title"
+description: "One-sentence summary (used for SEO and LinkedIn previews)."
+categories: [postgres, how-to]
+---
+
+Your content…
+```
+
+## Run locally
+
+```bash
+bundle install
+bundle exec jekyll serve --livereload   # http://localhost:4000
+```
+
+Or with Docker: `docker compose up`.
+
+## Structure
+
+```
+_data/profile.yml     all career content
+_layouts/             default, page, post
+_includes/            header, footer, icons, post list item
+_pages/               blog, résumé, 404
+index.html            home (hero, about, experience, work, skills, writing, contact)
+```

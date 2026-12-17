@@ -1,0 +1,81 @@
+---
+layout: default
+title: Résumé
+permalink: /resume/
+body_class: resume-page
+description: Résumé of Indrajeet Gour, Data Engineer. Experience, skills, education and certifications.
+---
+{%- assign p = site.data.profile -%}
+{%- assign c = p.contact -%}
+<div class="wrap resume-actions no-print">
+  <p>Recruiter-friendly, one page. Use <b>Save as PDF</b> in the print dialog.</p>
+  <div class="cta-row">
+    <button class="btn btn-primary" type="button" data-print>{% include icon.html name="download" %} Download PDF</button>
+    {% if p.resume_pdf != "" %}<a class="btn btn-ghost" href="{{ p.resume_pdf | relative_url }}">Original PDF</a>{% endif %}
+  </div>
+</div>
+
+<article class="wrap resume">
+  <header class="resume-head">
+    <div>
+      <h1>{{ p.name }}</h1>
+      <p class="resume-role">{{ p.role }}{% unless p.company contains '[TODO' %} · {{ p.company }}{% endunless %}</p>
+    </div>
+    <ul class="resume-contact">
+      <li>{{ p.location }}</li>
+      <li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>
+      <li><a href="{{ c.linkedin }}">{{ c.linkedin | remove: "https://" | remove: "www." | remove_last: "/" }}</a></li>
+      <li><a href="{{ c.github }}">{{ c.github | remove: "https://" }}</a></li>
+      <li><a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a></li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>{{ p.summary }}</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    {% for job in p.experience %}
+    <div class="r-job">
+      <div class="r-job-head">
+        <h3>{{ job.role }}, <span>{{ job.company }}</span></h3>
+        <p>{{ job.start }} – {{ job.end }}{% if job.location %} · {{ job.location }}{% endif %}</p>
+      </div>
+      {% if job.summary %}<p class="r-summary">{{ job.summary }}</p>{% endif %}
+      <ul>{% for b in job.bullets %}<li>{{ b | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul>
+      {% if job.stack %}<p class="r-stack"><b>Stack:</b> {{ job.stack | join: ", " }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="r-skills">
+      {% for g in p.skills %}<div><dt>{{ g.group }}</dt><dd>{{ g.items | join: ", " }}</dd></div>{% endfor %}
+    </dl>
+  </section>
+
+  {% if p.projects %}
+  <section>
+    <h2>Selected projects</h2>
+    <ul>{% for pr in p.projects %}<li><b>{{ pr.title }}</b> ({{ pr.stack | join: ", " }}): {{ pr.text }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  <section class="r-split">
+    {% if p.education %}
+    <div>
+      <h2>Education</h2>
+      {% for e in p.education %}<p><b>{{ e.degree }}</b><br>{{ e.school }} · {{ e.year }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    {% if p.certifications %}
+    <div>
+      <h2>Certifications</h2>
+      {% for cert in p.certifications %}<p><b>{{ cert.name }}</b><br>{{ cert.issuer }} · {{ cert.year }}</p>{% endfor %}
+    </div>
+    {% endif %}
+  </section>
+</article>

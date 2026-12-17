@@ -1,0 +1,142 @@
+# =====================================================================
+#  PROFILE: the single source of truth for the home page and résumé.
+#  Edit this file to update the site. Search for "[TODO" to find every
+#  value that still needs your real details.
+# =====================================================================
+
+name: Indrajeet Gour
+initials: IG
+role: "Senior Data Engineer"            # [TODO confirm exact title]
+company: "[TODO Current Company]"
+company_url: ""
+location: "India"                        # [TODO e.g. "Pune, India"]
+open_to: "Open to Data Engineering & Data Platform leadership conversations"
+photo: ""                                # e.g. /assets/images/profile.jpg (square, ≥ 400px). Blank shows initials.
+resume_pdf: ""                           # e.g. /assets/Indrajeet-Gour-Resume.pdf. Blank: the résumé page's own print-to-PDF.
+
+headline: "I build reliable data platforms that turn raw events into decisions."
+summary: >-
+  Data Engineer with hands-on experience designing, building and operating
+  batch and streaming data pipelines on the cloud. I care about data that is
+  correct, timely and cheap to run, and about the developer experience
+  of the engineers who build on top of it.
+
+# Longer bio for the About section (Markdown allowed)
+about: |
+  I'm a data engineer who enjoys the unglamorous parts of data: making pipelines
+  **observable**, **idempotent** and **easy to recover**, so analysts and ML teams
+  can simply trust the numbers.
+
+  In my current role at **[TODO Current Company]** I [TODO one or two lines on
+  your scope: e.g. "lead the ingestion and lakehouse platform used by N teams,
+  owning architecture, delivery and on-call"].
+
+  Outside of work I write short, practical notes on PostgreSQL, Linux, SSH
+  automation and developer productivity, and I like helping engineers who
+  are getting started in data.
+
+contact:
+  email: ijgour@gmail.com
+  linkedin: "https://www.linkedin.com/in/[TODO-your-linkedin-handle]/"
+  github: https://github.com/indrajeetgour
+  twitter: https://twitter.com/ijgour
+
+# Shown as a strip of headline numbers under the hero. Keep 3–4.
+highlights:
+  - value: "[TODO]+"
+    label: "Years in data engineering"
+  - value: "[TODO] TB"
+    label: "Data processed daily"
+  - value: "[TODO]+"
+    label: "Production pipelines owned"
+  - value: "[TODO]%"
+    label: "Cloud cost reduced"
+
+# "What I do": your areas of ownership
+focus:
+  - title: Data pipelines
+    icon: pipeline
+    text: Batch and streaming ingestion (ELT/ETL) with clear SLAs, retries, backfills and data-quality checks built in.
+  - title: Cloud data platforms
+    icon: cloud
+    text: Lakehouse and warehouse architecture on the cloud, with infrastructure as code, cost and access control.
+  - title: Data modeling
+    icon: model
+    text: Dimensional and analytical models that make metrics consistent, documented and fast to query.
+  - title: Reliability & automation
+    icon: gear
+    text: CI/CD for data, orchestration, monitoring and alerting, and automation that removes manual toil.
+
+# Most recent first. Bullets: start with a verb, include a number where you can.
+experience:
+  - role: "Senior Data Engineer"         # [TODO]
+    company: "[TODO Current Company]"
+    url: ""
+    location: "[TODO City, Country]"
+    start: "[TODO Mon YYYY]"
+    end: "Present"
+    current: true
+    summary: "[TODO One line on your team / mandate, e.g. 'Own the core data platform powering analytics and ML across the business.']"
+    bullets:
+      - "[TODO] Designed and delivered … resulting in …"
+      - "[TODO] Led migration of … to … cutting runtime/cost by …%"
+      - "[TODO] Mentored … engineers; introduced … (code reviews, data-quality checks, on-call runbooks)"
+    stack: [Python, SQL, Spark, Airflow, AWS]   # [TODO]
+
+  - role: "Data Engineer"                # [TODO]
+    company: "[TODO Previous Company]"
+    url: ""
+    location: "[TODO City, Country]"
+    start: "[TODO Mon YYYY]"
+    end: "[TODO Mon YYYY]"
+    summary: "[TODO One line on the team / product]"
+    bullets:
+      - "[TODO] Built … pipelines ingesting … from … into …"
+      - "[TODO] Automated … with shell / Python, saving … hours per week"
+      - "[TODO] Tuned PostgreSQL / warehouse queries, reducing … from … to …"
+    stack: [PostgreSQL, Python, Linux, Shell]    # [TODO]
+
+# [TODO] Keep what you actually use; reorder by strength.
+skills:
+  - group: Languages
+    items: [Python, SQL, Scala, Bash]
+  - group: Processing
+    items: [Apache Spark, Kafka, dbt, Pandas]
+  - group: Orchestration
+    items: [Apache Airflow, Cron, CI/CD]
+  - group: Storage & Warehousing
+    items: [PostgreSQL, Snowflake, Delta Lake, Parquet]
+  - group: Cloud & Infra
+    items: [AWS, Docker, Terraform, Linux (RHEL/CentOS)]
+  - group: Practices
+    items: [Data modeling, Data quality, Observability, Code review]
+
+# Selected work. Describe the problem, what you did and the result. 2–4 items.
+projects:
+  - title: "[TODO] Real-time ingestion platform"
+    tag: "Streaming · Architecture"
+    text: "[TODO] Replaced nightly batch loads with a streaming pipeline (e.g. Kafka → Spark → Lakehouse), bringing data freshness from 24h to minutes."
+    stack: [Kafka, Spark, Delta Lake]
+    link: ""
+  - title: "[TODO] Warehouse cost optimisation"
+    tag: "FinOps · Performance"
+    text: "[TODO] Profiled the heaviest workloads, introduced partitioning and incremental models, and cut monthly compute spend by …%."
+    stack: [SQL, dbt, Snowflake]
+    link: ""
+  - title: "This website"
+    tag: "Open source"
+    text: "A hand-built Jekyll site on GitHub Pages: data-driven content, light/dark themes, print-ready résumé and zero JavaScript frameworks."
+    stack: [Jekyll, HTML, CSS]
+    link: https://github.com/indrajeetgour/indrajeetgour.github.io
+
+education:
+  - degree: "[TODO Degree, e.g. B.E. Computer Science]"
+    school: "[TODO University]"
+    year: "[TODO YYYY]"
+
+# Optional. Delete the whole block if you have none.
+certifications:
+  - name: "[TODO e.g. AWS Certified Data Engineer – Associate]"
+    issuer: "[TODO Issuer]"
+    year: "[TODO YYYY]"
+    url: ""

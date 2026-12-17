@@ -1,0 +1,9 @@
+{%- assign words = include.post.content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | plus: 1 -%}
+<li class="post-item" data-cats="{{ include.post.categories | join: ' ' | downcase }}">
+  <a href="{{ include.post.url | relative_url }}">
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %d, %Y" }}</time>
+    <span class="post-item-title">{{ include.post.title }}</span>
+    <span class="post-item-meta">{% for c in include.post.categories limit:2 %}<span class="chip">{{ c }}</span>{% endfor %}<span class="mins">{{ mins }} min</span></span>
+  </a>
+</li>

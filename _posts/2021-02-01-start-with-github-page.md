@@ -1,21 +1,45 @@
 ---
-layout: post
-title: "GitHub Page for Beginner"
-author: igour
-categories: [Jekyll, tutorial]
-image: assets/images/github-page.jpeg
-featured: true
+title: "GitHub Pages for Beginners"
+description: "Publish a fast, secure personal site or blog for free with GitHub Pages and Jekyll: no servers, no database."
+categories: [jekyll, how-to]
 ---
 
-GitHub give us free way of publishing our site into web using GitHubPages, it is one of the more secure option available currently as it did not have any database involved and it do offers one of the fastest response time in the enterprise due to its simplest model. 
+GitHub Pages is a free way to publish a website straight from a GitHub repository. Because the output is plain static files (no server-side code and no database), it is **secure by default**, **very fast**, and needs zero maintenance. That makes it a great home for a portfolio, a blog, or project documentation.
 
-## Guide for step by step
+## How it works
 
-Fork [this](https://github.com/wowthemesnet/mediumish-theme-jekyll/) github repo first.
+1. You push Markdown/HTML to a repository named `<username>.github.io`.
+2. GitHub builds it with [Jekyll](https://jekyllrb.com/) and serves the result at `https://<username>.github.io`.
+3. Every new push to the default branch rebuilds and republishes the site automatically.
 
+## Step by step
 
+1. **Create the repository.** On GitHub, create a public repository named exactly `<username>.github.io`.
+2. **Add a page.** Commit an `index.md`:
 
-<!-- ![walking]({{ site.baseurl }}/assets/images/8.jpg) -->
+   ```markdown
+   ---
+   title: Hello
+   ---
+   # Hello, world 👋
+   ```
 
+3. **Enable Pages.** Go to *Settings → Pages* and choose *Deploy from a branch*, then pick your default branch and the `/ (root)` folder.
+4. **Write posts.** Add files to `_posts/` named `YYYY-MM-DD-title.md`. Jekyll turns each into a blog post.
+5. **Preview locally (optional):**
 
-<p><iframe style="width:100%;" height="315" src="https://youtu.be/mEZ1Hj5yQ-8" frameborder="0" allowfullscreen></iframe></p>
+   ```bash
+   gem install bundler
+   bundle install
+   bundle exec jekyll serve --livereload
+   # open http://localhost:4000
+   ```
+
+## Tips
+
+- Start from a theme, or build your own layout once you are comfortable. This site is hand-built on Jekyll.
+- Put repeated content (profile, links, skills) in `_data/*.yml` so you update it in one place.
+- Use the `jekyll-seo-tag`, `jekyll-sitemap` and `jekyll-feed` plugins (all supported by GitHub Pages) for search engines and RSS.
+- Want a custom domain? Add a `CNAME` file and point your DNS at GitHub.
+
+That's it: a free, secure, globally cached website in a few minutes.

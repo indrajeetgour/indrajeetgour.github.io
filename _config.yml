@@ -1,63 +1,70 @@
-# Site
-name: "Indrajeet Gour"
+# ---------------------------------------------------------------
+#  Site settings
+#  Personal / career content lives in _data/profile.yml
+# ---------------------------------------------------------------
 title: "Indrajeet Gour"
-description: "Keep learning and grow..."
-logo: "assets/images/favicon-32x32.png"
-favicon: "assets/images/favicon-32x32.png"
+tagline: "Data Engineer · Big Data & Cloud"
+description: >-
+  Indrajeet Gour is a Data Engineer who designs and runs reliable, scalable data
+  platforms on the cloud. Portfolio, experience and engineering notes.
+url: "https://indrajeetgour.github.io"
 baseurl: ""
+lang: en
+theme: null   # hand-built layouts; no theme gem
+
+timezone: Asia/Kolkata
+
+author: igour   # details in _data/authors.yml
+twitter:
+  username: ijgour
+social:
+  name: Indrajeet Gour
+  links:
+    - https://github.com/indrajeetgour
+    - https://twitter.com/ijgour
+
+
+# Optional: put your GA4 measurement id here (e.g. "G-XXXXXXX")
 google_analytics: ""
-disqus: "indrajeetgour"
-mailchimp-list: ""
-include: ["_pages"]
+
 permalink: /:title/
-
-# Authors
-authors:
-  igour:
-    name: Indrajeet Gour
-    display_name: Indrajeet Gour
-    gravatar: 12322df85be412d6e674dd8ed57b5050
-    email: ijgour@gmail.com
-    web: https://indrajeetgour.github.io
-    twitter: https://twitter.com/ijgour
-    description: "An Data Engineer who loves to work share the ideas of Big data, Cloud and other technologies."
-
-# Plugins
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-archives
-
-# Archives
-jekyll-archives:
-  enabled:
-    - categories
-  layout: archive
-  permalinks:
-    category: "/category/:name/"
-
-# Pagination
-paginate: 6
-paginate_path: /page:num/
-
-# Other
+include: [_pages]
 markdown: kramdown
-
+highlighter: rouge
 kramdown:
   input: GFM
   syntax_highlighter: rouge
   syntax_highlighter_opts:
     block:
-      line_numbers: true
+      line_numbers: false
 
-# Adsense (change to "enabled" to activate, also your client id and ad slot. Create a new ad unit from your Adsense account to get the slot.)
-adsense: "disabled"
-adsense-data-ad-client: "ca-pub-3412143450191416"
-adsense-data-ad-slot: "1363087678"
+sass:
+  style: compressed
 
-# Lazy Images ("enabled" or "disabled")
-lazyimages: "disabled"
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-redirect-from
 
-exclude: [changelog.md, LICENSE.txt, README.md, Gemfile, Gemfile.lock]
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "" }
+    values:
+      image: /assets/images/og-card.png   # social-share preview
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      author: igour
+
+exclude:
+  - README.md
+  - LICENSE.txt
+  - Gemfile
+  - Gemfile.lock
+  - docker-compose.yml
+  - vendor
+  - .vscode
+  - scripts

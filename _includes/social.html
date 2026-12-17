@@ -1,0 +1,8 @@
+{%- assign c = site.data.profile.contact -%}
+<ul class="social" aria-label="Social links">
+  {% if c.linkedin and c.linkedin != "" %}<li><a href="{{ c.linkedin }}" rel="me noopener" target="_blank" aria-label="LinkedIn">{% include icon.html name="linkedin" %}</a></li>{% endif %}
+  {% if c.github and c.github != "" %}<li><a href="{{ c.github }}" rel="me noopener" target="_blank" aria-label="GitHub">{% include icon.html name="github" %}</a></li>{% endif %}
+  {% if c.twitter and c.twitter != "" %}<li><a href="{{ c.twitter }}" rel="me noopener" target="_blank" aria-label="X / Twitter">{% include icon.html name="twitter" %}</a></li>{% endif %}
+  {% if c.email and c.email != "" %}<li><a href="mailto:{{ c.email }}" aria-label="Email">{% include icon.html name="mail" %}</a></li>{% endif %}
+  <li><a href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed">{% include icon.html name="rss" %}</a></li>
+</ul>
