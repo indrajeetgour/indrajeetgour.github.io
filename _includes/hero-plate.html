@@ -1,0 +1,11 @@
+{%- assign p = site.data.profile -%}
+<figure class="plate">
+      <div class="plate-frame">
+        {% if p.photo and p.photo != "" %}<img src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}" width="320" height="400">{% else %}<span class="plate-mono" aria-hidden="true">{{ p.initials }}</span>{% endif %}
+      </div>
+      <figcaption>
+        <span class="plate-name">{{ p.name }}</span>
+        <span class="plate-role">{{ p.role }}</span>
+        <span class="plate-meta">{{ p.company }} · {{ p.location }}</span>
+      </figcaption>
+    </figure>

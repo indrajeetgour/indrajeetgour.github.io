@@ -11,8 +11,9 @@ Hand-built on Jekyll for GitHub Pages: no theme gem, no JS framework, light/dark
 | Role, company, summary, experience, skills, projects, education, links | `_data/profile.yml` |
 | Blog posts | `_posts/YYYY-MM-DD-slug.md` |
 | Site title / SEO description / analytics | `_config.yml` |
-| Styles | `assets/css/main.css` |
-| Social preview image | `assets/images/og-card.png` |
+| Look (modern / classic) | `theme_style` in `_config.yml` |
+| Styles | `assets/css/modern.css`, `assets/css/classic.css` |
+| Social preview image | `assets/images/og-card.png` (classic version: `og-card-classic.png`) |
 
 Search `_data/profile.yml` for `[TODO` to find every placeholder that still needs real details.
 
